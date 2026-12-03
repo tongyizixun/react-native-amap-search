@@ -6,6 +6,7 @@
 //
 
 #import "AmapSearch.h"
+#import "AMapSearchPremium.h"
 
 #import <React/RCTLog.h>
 #import <React/RCTConvert.h>
@@ -71,6 +72,7 @@ RCT_EXPORT_METHOD(aMapPOIKeywordsSearch:(NSString *)keywords
                   currentPage:(NSInteger)currentPage
                   pageSize:(NSInteger)pageSize
                   cityLimit:(BOOL *)cityLimit
+                  premium:(BOOL)premium
                   resolver:(RCTPromiseResolveBlock)resolve
                   rejecter:(RCTPromiseRejectBlock)reject)
 {
@@ -80,6 +82,9 @@ RCT_EXPORT_METHOD(aMapPOIKeywordsSearch:(NSString *)keywords
   request.city                = city;
   request.types               = types;
   request.showFieldsType      = AMapPOISearchShowFieldsTypeAll; // 请求所有扩展信息
+  if (premium) {
+    request.searchType = AMapPOISearchTypeEntirety;
+  }
 
   //    搜索SDK 3.2.0 中新增加的功能，只搜索本城市的POI。
   request.cityLimit           = cityLimit ? YES : NO;
@@ -104,6 +109,7 @@ RCT_EXPORT_METHOD(aMapPOIAroundSearch:(NSString *)keywords
                   currentPage:(NSInteger)currentPage
                   pageSize:(NSInteger)pageSize
                   radius:(NSInteger)radius
+                  premium:(BOOL)premium
                   resolver:(RCTPromiseResolveBlock)resolve
                   rejecter:(RCTPromiseRejectBlock)reject)
 {
@@ -114,6 +120,9 @@ RCT_EXPORT_METHOD(aMapPOIAroundSearch:(NSString *)keywords
   request.radius              = radius;
   request.types               = types;
   request.showFieldsType      = AMapPOISearchShowFieldsTypeAll; // 请求所有扩展信息
+  if (premium) {
+    request.searchType = AMapPOISearchTypeEntirety;
+  }
   request.location            = [AMapGeoPoint locationWithLatitude:[latitude doubleValue] longitude:[longitude doubleValue]];
       
   /* 按照距离排序. */
@@ -136,6 +145,7 @@ RCT_EXPORT_METHOD(aMapPOIPolygonSearch:(NSString *)keywords
                   points:(NSArray *)points
                   currentPage:(NSInteger)currentPage
                   pageSize:(NSInteger)pageSize
+                  premium:(BOOL)premium
                   resolver:(RCTPromiseResolveBlock)resolve
                   rejecter:(RCTPromiseRejectBlock)reject)
 {
@@ -156,6 +166,9 @@ RCT_EXPORT_METHOD(aMapPOIPolygonSearch:(NSString *)keywords
   request.polygon             = polygon;
   request.types               = types;
   request.showFieldsType      = AMapPOISearchShowFieldsTypeAll; // 请求所有扩展信息
+  if (premium) {
+    request.searchType = AMapPOISearchTypeEntirety;
+  }
 
   /* 按照距离排序. */
   request.sortrule            = 0;
@@ -172,6 +185,7 @@ RCT_EXPORT_METHOD(aMapPOIPolygonSearch:(NSString *)keywords
 
 // 根据ID检索
 RCT_EXPORT_METHOD(aMapPOIIDSearch:(NSString *)uid
+                  premium:(BOOL)premium
                   resolver:(RCTPromiseResolveBlock)resolve
                   rejecter:(RCTPromiseRejectBlock)reject)
 {
@@ -181,6 +195,9 @@ RCT_EXPORT_METHOD(aMapPOIIDSearch:(NSString *)uid
 
   request.uid                 = uid;
   request.showFieldsType      = AMapPOISearchShowFieldsTypeAll; // 请求所有扩展信息
+  if (premium) {
+    request.searchType = AMapPOISearchTypeEntirety;
+  }
   self->poiJsResolve = resolve;
   self->jsReject = reject;
   [self->search AMapPOIIDSearch:request];

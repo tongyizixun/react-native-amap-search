@@ -43,6 +43,7 @@ export const aMapPOIKeywordsSearch = async ({
   currentPage = 1,
   pageSize = 10,
   cityLimit = false,
+  premium = false,
 }: AMapPOIKeywordsSearchType) => {
   return AmapSearch.aMapPOIKeywordsSearch(
     keyword,
@@ -50,7 +51,8 @@ export const aMapPOIKeywordsSearch = async ({
     city,
     currentPage,
     pageSize,
-    cityLimit
+    cityLimit,
+    premium
   );
 };
 
@@ -73,6 +75,7 @@ export const aMapPOIPolygonSearch = async ({
   city = '',
   currentPage = 1,
   pageSize = 10,
+  premium = false,
 }: AMapPOIPolygonSearchType) => {
   return AmapSearch.aMapPOIPolygonSearch(
     keyword,
@@ -80,7 +83,8 @@ export const aMapPOIPolygonSearch = async ({
     city,
     points,
     currentPage,
-    pageSize
+    pageSize,
+    premium
   );
 };
 
@@ -94,6 +98,7 @@ export const aMapPOIAroundSearch = async ({
   radius = 10000,
   currentPage = 1,
   pageSize = 10,
+  premium = false,
 }: AMapPOIAroundSearchType) => {
   return AmapSearch.aMapPOIAroundSearch(
     keyword,
@@ -103,7 +108,8 @@ export const aMapPOIAroundSearch = async ({
     longitude,
     currentPage,
     pageSize,
-    radius
+    radius,
+    premium
   );
 };
 
@@ -124,10 +130,11 @@ export const aMapPOIInputTipsSearch = async ({
   );
 };
 
-// id搜索
-export const aMapPOIIDSearch = async (id: string) => {
-  return AmapSearch.aMapPOIIDSearch(id);
-};
+/** ID 搜索；premium 必填，传 false 关闭，启用需要 Key 具有高级搜索权限。 */
+export const aMapPOIIDSearch: ReactNativeAmapSearchType['aMapPOIIDSearch'] =
+  async (id, premium = false) => {
+    return AmapSearch.aMapPOIIDSearch(id, premium);
+  };
 
 // 逆地理编码
 export const AMapReGeocodeSearch = async ({

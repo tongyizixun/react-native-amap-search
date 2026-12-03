@@ -17,7 +17,8 @@ export type ReactNativeAmapSearchType = {
     city: string,
     currentPage: number,
     pageSize: number,
-    cityLimit: boolean
+    cityLimit: boolean,
+    premium: boolean
   ) => Promise<AMapPOISearchResult>;
   aMapRoutePOISearch: (
     fromPoint: AMapLatLonType,
@@ -32,7 +33,8 @@ export type ReactNativeAmapSearchType = {
     city: string,
     points: AMapLatLonType[],
     currentPage: number,
-    pageSize: number
+    pageSize: number,
+    premium: boolean
   ) => Promise<AMapPOISearchResult>;
   aMapPOIAroundSearch: (
     keyword: string,
@@ -42,7 +44,8 @@ export type ReactNativeAmapSearchType = {
     longitude: number,
     radius: number,
     currentPage: number,
-    pageSize: number
+    pageSize: number,
+    premium: boolean
   ) => Promise<AMapPOISearchResult>;
   aMapPOIInputTipsSearch: (
     keyword: string,
@@ -51,7 +54,10 @@ export type ReactNativeAmapSearchType = {
     latitude: number,
     longitude: number
   ) => Promise<AMapPOISearchResult>;
-  aMapPOIIDSearch: (id: string) => Promise<AMapPOISearchResult>;
+  aMapPOIIDSearch: (
+    id: string,
+    premium: boolean
+  ) => Promise<AMapPOISearchResult>;
   AMapReGeocodeSearch: (
     latitude: number,
     longitude: number,

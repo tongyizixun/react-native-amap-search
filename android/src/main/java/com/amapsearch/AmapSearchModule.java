@@ -321,7 +321,7 @@ public class AmapSearchModule extends ReactContextBaseJavaModule implements OnPo
   @ReactMethod
   public void aMapPOIKeywordsSearch(String keyword, String types, String city,
                                     Integer currentPage, Integer pageSize,
-                                    Boolean cityLimit,
+                                    Boolean cityLimit, boolean premium,
                                     Promise promise) {
 
     this.jsPromise = promise;
@@ -336,6 +336,9 @@ public class AmapSearchModule extends ReactContextBaseJavaModule implements OnPo
     try {
       // 重要：设置返回所有扩展信息字段
       query.setShowFields(new PoiSearchV2.ShowFields(PoiSearchV2.ShowFields.ALL));
+      if (premium) {
+        query.setPremium(PoiSearchV2.PremiumType.ENTIRETY);
+      }
       poiSearch = new PoiSearchV2(context, query);
       poiSearch.setOnPoiSearchListener(this);
       poiSearch.searchPOIAsyn(); // 异步搜索
@@ -351,6 +354,7 @@ public class AmapSearchModule extends ReactContextBaseJavaModule implements OnPo
                                     Integer currentPage,
                                     Integer pageSize,
                                     Integer radius,
+                                    boolean premium,
                                     Promise promise) {
     this.jsPromise = promise;
     query = new PoiSearchV2.Query(keyword, types, city);
@@ -360,6 +364,9 @@ public class AmapSearchModule extends ReactContextBaseJavaModule implements OnPo
     try {
       // 设置返回所有扩展信息字段
       query.setShowFields(new PoiSearchV2.ShowFields(PoiSearchV2.ShowFields.ALL));
+      if (premium) {
+        query.setPremium(PoiSearchV2.PremiumType.ENTIRETY);
+      }
       poiSearch = new PoiSearchV2(context, query);
       poiSearch.setOnPoiSearchListener(this);
       //设置周边搜索的中心点以及半径
@@ -377,6 +384,7 @@ public class AmapSearchModule extends ReactContextBaseJavaModule implements OnPo
                                    ReadableArray points,
                                    Integer currentPage,
                                     Integer pageSize,
+                                    boolean premium,
                                     Promise promise) {
 
     this.jsPromise = promise;
@@ -393,6 +401,9 @@ public class AmapSearchModule extends ReactContextBaseJavaModule implements OnPo
     try {
       // 设置返回所有扩展信息字段
       query.setShowFields(new PoiSearchV2.ShowFields(PoiSearchV2.ShowFields.ALL));
+      if (premium) {
+        query.setPremium(PoiSearchV2.PremiumType.ENTIRETY);
+      }
       poiSearch = new PoiSearchV2(context, query);
       poiSearch.setOnPoiSearchListener(this);
       //设置多边形区域
@@ -406,13 +417,16 @@ public class AmapSearchModule extends ReactContextBaseJavaModule implements OnPo
 
   // 获取POI数据-ID搜索
   @ReactMethod
-  public void aMapPOIIDSearch(String id, Promise promise) {
+  public void aMapPOIIDSearch(String id, boolean premium, Promise promise) {
     this.jsPromise = promise;
     try {
       query = new PoiSearchV2.Query("", "");
 
       // 设置返回所有扩展信息字段
       query.setShowFields(new PoiSearchV2.ShowFields(PoiSearchV2.ShowFields.ALL));
+      if (premium) {
+        query.setPremium(PoiSearchV2.PremiumType.ENTIRETY);
+      }
 
       poiSearch = new PoiSearchV2(context, query);
       poiSearch.setOnPoiSearchListener(this);

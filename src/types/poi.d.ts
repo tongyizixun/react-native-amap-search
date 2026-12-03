@@ -56,6 +56,8 @@ export type AMapRoutePOISearchType = {
 export type AMapPOIKeywordsSearchType = AMapPOICommonSearchType &
   AMapPageType & {
     cityLimit?: boolean;
+    /** 必填：是否启用高级搜索，传 false 关闭；启用需要 Key 具有对应权限。 */
+    premium: boolean;
   };
 
 // 搜索提示
@@ -65,12 +67,19 @@ export type AMapInputTipsSearchType = AMapPOICommonSearchType & AMapLatLonType;
 export type AMapPOIPolygonSearchType = AMapPOICommonSearchType &
   AMapPageType & {
     points: AMapLatLonType[];
+    /** 必填：是否启用高级搜索，传 false 关闭；启用需要 Key 具有对应权限。 */
+    premium: boolean;
   };
 
 //   周边搜索
 export type AMapPOIAroundSearchType = AMapPOICommonSearchType &
   AMapLatLonMustType &
-  AMapPageType & { radius?: number; keyword?: string };
+  AMapPageType & {
+    radius?: number;
+    keyword?: string;
+    /** 必填：是否启用高级搜索，传 false 关闭；启用需要 Key 具有对应权限。 */
+    premium: boolean;
+  };
 
 // poi 搜索 list
 export type AMapPOISearchListItem = {

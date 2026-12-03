@@ -15,12 +15,11 @@ Pod::Spec.new do |s|
   s.source       = { :git => "https://github.com/tongyizixun/react-native-amap-search.git", :tag => "#{s.version}" }
 
   s.source_files = "ios/**/*.{h,m,mm}"
+  s.private_header_files = 'ios/AMapSearchPremium.h'
 
 
-  # 高德搜索服务
-  # 9.4.0 起新增 AMapBusinessData，业务字段（rating/cost/opentime）从 AMapPOI 顶层迁入；
-  # 此处钉一个最低版本，避免装到老 SDK 时 businessData 分支拿不到数据
-  s.dependency 'AMapSearch', '>= 9.4.0'
+  # 高级搜索扩展声明按 AMapSearch 9.7.4 核验。
+  s.dependency 'AMapSearch', '9.7.4'
   
   # Use install_modules_dependencies helper to install the dependencies if React Native version >=0.71.0.
   # See https://github.com/facebook/react-native/blob/febf6b7f33fdb4904669f99d795eba4c0f95d7bf/scripts/cocoapods/new_architecture.rb#L79.

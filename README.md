@@ -50,6 +50,15 @@ pod install
 init({ios:'',android:''});
 ```
 
+关键字、周边、多边形搜索的参数对象中，`premium` 是必填布尔值；POI ID 搜索的第二个参数 `premium` 也必填。调用方必须显式传 `true` 开启高级搜索，或传 `false` 使用原有搜索行为。实现仍保留 `false` 默认值，用于未做类型检查的 JavaScript 调用漏传时关闭高级搜索。启用时 Key 需要具有对应权限，详见[高德 Android 官方说明](https://a.amap.com/lbs/static/unzip/Android_Map_Doc/Search/com/amap/api/services/poisearch/PoiSearchV2.Query.html)。
+
+Android 使用 `PoiSearchV2.PremiumType.ENTIRETY`；iOS 固定使用 `AMapSearch 9.7.4`，由库内的扩展头文件补充 `searchType` 声明，启用时设置为 `AMapPOISearchTypeEntirety`。该 iOS 声明和取值依据 9.7.4 SDK 实现核验，升级 SDK 时需要重新核对。
+
+```js
+await aMapPOIKeywordsSearch({ keyword: '星巴克', city: '上海市', premium: true });
+await aMapPOIIDSearch('B0FFHD1L4T', true);
+```
+
 ## 用法
 
 1. 初始化
@@ -69,6 +78,7 @@ const res = await =  aMapPOIAroundSearch({
       currentPage: 1,
       pageSize: 25,
       radius: 500,
+      premium: false,
 });
 
 ```

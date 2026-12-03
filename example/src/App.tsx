@@ -32,6 +32,7 @@ const AroundParams = {
   type: '',
   currentPage: 1,
   pageSize: 25,
+  premium: false,
 };
 
 export default function App() {
@@ -69,6 +70,7 @@ export default function App() {
                 city: '上海',
                 currentPage: 1,
                 pageSize: 10, // 增加数量，找到有数据的 POI
+                premium: false,
               });
 
               console.log('✅ 搜索成功！');
@@ -211,7 +213,7 @@ export default function App() {
           style={{ margin: 8, padding: 8, backgroundColor: '#fff' }}
           onPress={async () => {
             start();
-            const res = await aMapPOIIDSearch('B0FFHD1L4T');
+            const res = await aMapPOIIDSearch('B0FFHD1L4T', false);
             end(res);
           }}
         >
@@ -231,6 +233,7 @@ export default function App() {
                 points,
                 keyword: '',
                 types: '080306',
+                premium: false,
               });
               end(res);
             } catch (error) {

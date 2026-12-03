@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-03
+
+### Added
+- 关键字、周边、多边形和 POI ID 搜索新增 `premium` 高级搜索开关，Android 与 iOS 共用。
+- Android 启用时设置 `PoiSearchV2.PremiumType.ENTIRETY`；iOS 补充高级搜索声明，启用时设置 `AMapPOISearchTypeEntirety`。
+
+### Changed
+- 四个接口的对外 TypeScript 参数 `premium` 均为必填布尔值；调用方需显式传 `true` 或 `false`，JavaScript 运行时漏传仍默认 `false`。
+- iOS 搜索 SDK 固定为 `AMapSearch 9.7.4`，高级搜索声明及枚举值已按该版本实现核验。
+
 ## [0.4.2] - 2026-05-18
 
 ### Fixed
